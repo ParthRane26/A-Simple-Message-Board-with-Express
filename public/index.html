@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#27358f">
+    <title>Message Board</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Figtree:wght@400;600;700&display=swap">
+    <link rel="stylesheet" href="/style.css">
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <main class="board">
+      <a class="brand" href="/" aria-label="The message board home">
+        <span class="brand-mark" aria-hidden="true">m.</span>
+        <span>the message board</span>
+      </a>
+
+      <header class="board-header">
+        <h1>Good things start with a hello. <span class="wave" aria-hidden="true">👋</span></h1>
+        <p class="intro">Leave a note, share a thought, or simply brighten someone’s day.</p>
+      </header>
+
+      <div class="content-grid">
+        <section class="composer-card" aria-labelledby="compose-heading">
+          <div class="card-heading">
+            <span class="card-icon" aria-hidden="true">✳</span>
+            <div>
+              <h2 id="compose-heading">Leave a note</h2>
+              <p>Make it yours. Keep it kind.</p>
+            </div>
+          </div>
+
+          <form id="message-form" class="composer">
+            <label for="name">Your name</label>
+            <input id="name" name="name" type="text" autocomplete="name" maxlength="80" placeholder="What should we call you?" required>
+
+            <label for="text">Your message</label>
+            <textarea id="text" name="text" rows="4" maxlength="1000" placeholder="Type something lovely..." required></textarea>
+
+            <div class="form-footer">
+              <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+              <button type="submit">Post your note <span aria-hidden="true">↗</span></button>
+            </div>
+          </form>
+          <p class="privacy-note"><span aria-hidden="true">↳</span> Notes live here until the server restarts.</p>
+        </section>
+
+        <section class="messages-section" aria-labelledby="messages-heading">
+          <div class="section-heading">
+            <div>
+              <h2 id="messages-heading">The conversation</h2>
+            </div>
+            <span id="message-count" class="message-count">0 notes</span>
+          </div>
+          <ol id="messages" class="messages" aria-live="polite" aria-busy="true">
+            <li class="empty-state">Loading the conversation...</li>
+          </ol>
+        </section>
+      </div>
+
+      <footer class="board-footer">A small space for good words. <span>Pass one along.</span></footer>
+    </main>
+  </body>
+</html>
